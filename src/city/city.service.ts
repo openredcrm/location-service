@@ -47,8 +47,8 @@ export class CityService {
 
       const city = this.cityRepository.create({
         name: createCityDto.name,
-        cityCode: createCityDto.cityCode,
-        isActive: createCityDto.isActive ?? true,
+        city_code: createCityDto.cityCode,
+        is_active: true,
         state: state,
       });
 

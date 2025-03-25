@@ -27,12 +27,12 @@ export class State {
   @IsString()
   @IsOptional()
   @ApiProperty({ description: 'State code', required: false })
-  stateCode?: string;
+  state_code: string;
 
   @Column({ default: true })
   @IsBoolean()
   @ApiProperty({ description: 'Is the state active', default: true })
-  isActive: boolean;
+  is_active: boolean;
 
   @ManyToOne(() => Country, (country) => country.states, {
     onDelete: 'CASCADE',

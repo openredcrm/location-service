@@ -33,12 +33,12 @@ export class City {
   @IsString()
   @IsOptional()
   @ApiProperty({ description: 'City code', required: false })
-  cityCode?: string;
+  city_code?: string;
 
   @Column({ default: true })
   @IsBoolean()
   @ApiProperty({ description: 'Is the city active', default: true })
-  isActive: boolean;
+  is_active: boolean;
 
   @ManyToOne(() => State, (state) => state.cities, {
     onDelete: 'CASCADE',

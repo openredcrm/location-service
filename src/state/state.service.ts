@@ -47,8 +47,8 @@ export class StateService {
 
       const state = this.stateRepository.create({
         name: createStateDto.name,
-        stateCode: createStateDto.stateCode,
-        isActive: createStateDto.isActive ?? true,
+        state_code: createStateDto.state_code,
+        is_active: true,
         country: country,
       });
 

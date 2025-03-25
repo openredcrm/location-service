@@ -50,8 +50,8 @@ export class CityController {
       return ApiResponse.created('City created successfully', {
         id: city.id,
         name: city.name,
-        cityCode: city.cityCode,
-        isActive: city.isActive,
+        city_code: city.city_code,
+        is_active: city.is_active,
         stateId: city.state.id,
       });
     } catch (error) {
@@ -114,8 +114,8 @@ export class CityController {
       return ApiResponse.success('City updated successfully', {
         id: updatedCity.id,
         name: updatedCity.name,
-        cityCode: updatedCity.cityCode,
-        isActive: updatedCity.isActive,
+        cityCode: updatedCity.city_code,
+        isActive: updatedCity.is_active,
         stateId: updatedCity.state.id,
       });
     } catch (error) {

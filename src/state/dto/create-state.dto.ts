@@ -16,12 +16,12 @@ export class CreateStateDto {
   @IsString()
   @IsOptional()
   @ApiProperty({ description: 'State code', required: false })
-  stateCode?: string;
+  state_code?: string;
 
   @IsBoolean()
   @IsOptional()
   @ApiProperty({ description: 'Is the state active', default: true })
-  isActive?: boolean;
+  is_active: boolean;
 
   @IsUUID()
   @IsNotEmpty()

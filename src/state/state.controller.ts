@@ -50,8 +50,8 @@ export class StateController {
       return ApiResponse.created('State created successfully', {
         id: state.id,
         name: state.name,
-        stateCode: state.stateCode,
-        isActive: state.isActive,
+        state_code: state.state_code,
+        is_active: state.is_active,
         countryId: state.country.id,
       });
     } catch (error) {
