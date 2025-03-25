@@ -7,12 +7,9 @@ import { Country } from './entities/country.entity';
 import { State } from '../common/entities/state.entity';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Country, State]), // Incluir entidades relacionadas
-    AuthModule,
-  ],
+  imports: [TypeOrmModule.forFeature([Country, State]), AuthModule],
   controllers: [CountryController],
   providers: [CountryService],
-  exports: [CountryService], // Opcional: exportar servicio si se necesita en otros módulos
+  exports: [CountryService],
 })
 export class CountryModule {}

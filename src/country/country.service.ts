@@ -145,10 +145,9 @@ export class CountryService {
 
       const country = await this.findOne(id);
 
-      // Opcional: Verificar si el país tiene estados antes de eliminar
-      // if (country.states && country.states.length > 0) {
-      //   throw new Error('Cannot delete country with associated states');
-      // }
+      if (country.states && country.states.length > 0) {
+        throw new Error('Cannot delete country with associated states');
+      }
 
       await this.countryRepository.remove(country);
 

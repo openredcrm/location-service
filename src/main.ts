@@ -39,8 +39,10 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('Medical System User Management Service')
-    .setDescription('Medical System User and Staff Management Service API')
+    .setTitle('Medical System Country, State and City Management Service')
+    .setDescription(
+      'Medical System Country, State and City Management Service API',
+    )
     .setVersion('1.0')
     .addBearerAuth()
     .build();
