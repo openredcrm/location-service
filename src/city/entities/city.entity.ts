@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinColumn,
+} from 'typeorm';
 import { State } from '../../state/entities/state.entity';
 import { ApiProperty } from '@nestjs/swagger';
 import {
@@ -6,7 +12,6 @@ import {
   IsNotEmpty,
   IsOptional,
   IsBoolean,
-  IsUUID,
   IsNumber,
 } from 'class-validator';
 
@@ -45,12 +50,9 @@ export class City {
   @ApiProperty({ description: 'Longitude of the city', required: false })
   longitude?: number;
 
-  @ManyToOne(() => State, (state) => state.cities)
-  @ApiProperty({ description: 'State the city belongs to' })
+  @ManyToOne(() => State, (state) => state.cities, {
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn({ name: 'state_id' })
   state: State;
-
-  @Column()
-  @IsUUID()
-  @ApiProperty({ description: 'ID of the state' })
-  stateId: string;
 }

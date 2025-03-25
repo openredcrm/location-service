@@ -4,17 +4,12 @@ import {
   Column,
   ManyToOne,
   OneToMany,
+  JoinColumn,
 } from 'typeorm';
 import { Country } from '../../country/entities/country.entity';
 import { City } from '../../city/entities/city.entity';
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsString,
-  IsNotEmpty,
-  IsOptional,
-  IsBoolean,
-  IsUUID,
-} from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional, IsBoolean } from 'class-validator';
 
 @Entity('states')
 export class State {
@@ -39,14 +34,11 @@ export class State {
   @ApiProperty({ description: 'Is the state active', default: true })
   isActive: boolean;
 
-  @ManyToOne(() => Country, (country) => country.states)
-  @ApiProperty({ description: 'Country the state belongs to' })
+  @ManyToOne(() => Country, (country) => country.states, {
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn({ name: 'country_id' })
   country: Country;
-
-  @Column()
-  @IsUUID()
-  @ApiProperty({ description: 'ID of the country' })
-  countryId: string;
 
   @OneToMany(() => City, (city) => city.state)
   @ApiProperty({ description: 'Cities in the state' })
