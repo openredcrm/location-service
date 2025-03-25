@@ -30,8 +30,8 @@ export class CountryService {
 
       const country = this.countryRepository.create({
         name: createCountryDto.name,
-        countryCode: createCountryDto.countryCode,
-        isActive: createCountryDto.isActive ?? true,
+        country_code: createCountryDto.countryCode,
+        is_active: createCountryDto.isActive ?? true,
       });
 
       const savedCountry = await this.countryRepository.save(country);

@@ -24,16 +24,6 @@ export class CreateCityDto {
   @ApiProperty({ description: 'Is the city active', default: true })
   isActive?: boolean;
 
-  @IsNumber()
-  @IsOptional()
-  @ApiProperty({ description: 'Latitude of the city', required: false })
-  latitude?: number;
-
-  @IsNumber()
-  @IsOptional()
-  @ApiProperty({ description: 'Longitude of the city', required: false })
-  longitude?: number;
-
   @IsUUID()
   @IsNotEmpty()
   @ApiProperty({ description: 'ID of the state' })

@@ -7,6 +7,7 @@ import { LoggingModule } from './common/logging/logging.module';
 import { CountryModule } from './country/country.module';
 import { StateModule } from './state/state.module';
 import { CityModule } from './city/city.module';
+import { AddressModule } from './address/address.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { CityModule } from './city/city.module';
     CountryModule,
     StateModule,
     CityModule,
+    AddressModule,
   ],
 })
 export class AppModule {}

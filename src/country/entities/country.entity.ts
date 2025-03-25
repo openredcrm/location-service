@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToMany,
+  JoinColumn,
+} from 'typeorm';
 import { State } from '../../state/entities/state.entity';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsString, IsNotEmpty, IsOptional, IsBoolean } from 'class-validator';
@@ -22,12 +28,12 @@ export class Country {
     description: 'Country code (ISO 3166-1 alpha-2)',
     required: false,
   })
-  countryCode?: string;
+  country_code?: string;
 
   @Column({ default: true })
   @IsBoolean()
   @ApiProperty({ description: 'Is the country active', default: true })
-  isActive: boolean;
+  is_active: boolean;
 
   @OneToMany(() => State, (state) => state.country)
   @ApiProperty({ description: 'States/Provinces in the country' })

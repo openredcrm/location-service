@@ -50,8 +50,8 @@ export class CountryController {
       return ApiResponse.created('Country created successfully', {
         id: country.id,
         name: country.name,
-        countryCode: country.countryCode,
-        isActive: country.isActive,
+        countryCode: country.country_code,
+        is_active: country.is_active,
       });
     } catch (error) {
       this.logger.error(`Error creating country: ${error.message}`);
